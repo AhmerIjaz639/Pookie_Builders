@@ -1,0 +1,1030 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f5f8f5;
+    color: #17343c;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.shifa-layout {
+  --shifa-ink: #17343c;
+  --shifa-muted: #71848a;
+  --shifa-line: #e5ece9;
+  --shifa-paper: #f5f8f5;
+  --shifa-teal: #167e78;
+  --shifa-teal-soft: #dff2ed;
+  --shifa-mint: #bce8d8;
+  --shifa-nav: #102b35;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  background: var(--shifa-paper);
+  color: var(--shifa-ink);
+}
+
+.shifa-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 27px 17px;
+  display: flex;
+  flex-direction: column;
+  color: #e9f2ef;
+  background: var(--shifa-nav);
+}
+
+.shifa-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px 32px;
+}
+
+.shifa-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #123b40;
+  background: var(--shifa-mint);
+}
+
+.shifa-brand-name {
+  font: 800 19px Manrope, sans-serif;
+  letter-spacing: -0.8px;
+}
+
+.shifa-brand-sub {
+  margin-top: 2px;
+  color: #8ca9a9;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.shifa-close-menu,
+.shifa-menu-button {
+  display: none;
+}
+
+.shifa-workspace-label {
+  margin: 5px 0 10px;
+  padding: 0 12px;
+  color: #779398;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.shifa-nav {
+  display: grid;
+  gap: 5px;
+}
+
+.shifa-nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: transparent;
+  color: #a9c0be;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.shifa-nav button:hover {
+  background: #1b4148;
+  color: white;
+}
+
+.shifa-nav button.active {
+  background: #244d50;
+  color: #e9fff7;
+  box-shadow: inset 3px 0 #8cdbc2;
+}
+
+.shifa-sidebar-bottom {
+  margin-top: auto;
+}
+
+.shifa-clinic-status {
+  margin: 10px 2px 16px;
+  padding: 14px;
+  border: 1px solid #31535a;
+  border-radius: 14px;
+  background: #173942;
+}
+
+.shifa-clinic-status small {
+  color: #8fb0ad;
+  font-size: 10px;
+}
+
+.shifa-clinic-status strong {
+  display: block;
+  margin: 7px 0 4px;
+  font: 700 13px Manrope, sans-serif;
+}
+
+.shifa-online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #8cdbc2;
+}
+
+.shifa-user-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 9px;
+  border-top: 1px solid #29474e;
+}
+
+.shifa-avatar {
+  width: 35px;
+  height: 35px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #dcefe7;
+  color: #245c56;
+  font-weight: 800;
+}
+
+.shifa-user-copy {
+  min-width: 0;
+}
+
+.shifa-user-copy strong,
+.shifa-user-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shifa-user-copy strong {
+  font-size: 12px;
+}
+
+.shifa-user-copy small {
+  margin-top: 3px;
+  color: #8ca9a9;
+  font-size: 11px;
+}
+
+.shifa-main {
+  min-width: 0;
+}
+
+.shifa-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 76px;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--shifa-line);
+  background: rgb(255 255 255 / 88%);
+  backdrop-filter: blur(14px);
+}
+
+.shifa-topbar-left,
+.shifa-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shifa-breadcrumb {
+  color: var(--shifa-muted);
+  font-size: 12px;
+}
+
+.shifa-breadcrumb span {
+  padding: 0 7px;
+  color: #b1bfbb;
+}
+
+.shifa-breadcrumb strong {
+  color: var(--shifa-ink);
+}
+
+.shifa-date-pill,
+.shifa-icon-button,
+.shifa-logout-button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--shifa-line);
+  border-radius: 10px;
+  background: white;
+  color: var(--shifa-ink);
+}
+
+.shifa-date-pill {
+  padding: 0 12px;
+  font-size: 11px;
+}
+
+.shifa-icon-button {
+  position: relative;
+  width: 38px;
+}
+
+.shifa-notification-dot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: #e38b72;
+}
+
+.shifa-logout-button {
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.shifa-logout-button:hover,
+.shifa-icon-button:hover {
+  background: #f8fbf9;
+}
+
+.shifa-logout-button:disabled {
+  opacity: 0.6;
+}
+
+.shifa-notification-wrap {
+  position: relative;
+}
+
+.shifa-notification-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  width: min(390px, calc(100vw - 28px));
+  overflow: hidden;
+  border: 1px solid var(--shifa-line);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 18px 50px rgb(24 55 61 / 18%);
+}
+
+.shifa-notification-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.shifa-notification-heading strong,
+.shifa-notification-heading small {
+  display: block;
+}
+
+.shifa-notification-heading strong {
+  font: 700 13px Manrope, sans-serif;
+}
+
+.shifa-notification-heading small {
+  margin-top: 4px;
+  color: var(--shifa-muted);
+  font-size: 10px;
+}
+
+.shifa-notification-heading button {
+  padding: 3px;
+  background: transparent;
+  color: var(--shifa-muted);
+}
+
+.shifa-notification-list {
+  max-height: 360px;
+  overflow: auto;
+}
+
+.shifa-notification-item {
+  display: flex;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f0f3f1;
+}
+
+.shifa-notification-type {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--shifa-teal);
+  background: var(--shifa-teal-soft);
+}
+
+.shifa-notification-type.change {
+  color: #9b702c;
+  background: #fff4df;
+}
+
+.shifa-notification-item strong {
+  display: block;
+  font-size: 11px;
+}
+
+.shifa-notification-item p {
+  margin: 4px 0;
+  color: #52666b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.shifa-notification-item small {
+  color: #94a3a6;
+  font-size: 9px;
+}
+
+.shifa-notification-empty {
+  padding: 18px;
+  color: var(--shifa-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.shifa-notification-empty button {
+  display: block;
+  margin-top: 8px;
+  color: var(--shifa-teal);
+  background: transparent;
+  font-weight: 700;
+}
+
+.shifa-content {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 32px 36px 50px;
+}
+
+.shifa-content [class*="text-[#0F2942]"] {
+  color: var(--shifa-ink) !important;
+}
+
+.shifa-content [class*="text-[#0D9488]"] {
+  color: var(--shifa-teal) !important;
+}
+
+.shifa-content [class*="bg-[#0F2942]"] {
+  background-color: var(--shifa-nav) !important;
+}
+
+.shifa-content [class*="bg-[#0D9488]"] {
+  background-color: var(--shifa-teal) !important;
+}
+
+.shifa-content [class~="border-slate-200"] {
+  border-color: var(--shifa-line) !important;
+}
+
+.shifa-content [class~="rounded-xl"] {
+  border-radius: 18px !important;
+}
+
+.shifa-content [class~="bg-[#F8FAFC]"] {
+  background-color: var(--shifa-paper) !important;
+}
+
+.shifa-content [class~="text-[#059669]"] {
+  color: #278264 !important;
+}
+
+body [class*="text-[#0F2942]"] {
+  color: #17343c !important;
+}
+
+body [class*="text-[#0D9488]"] {
+  color: #167e78 !important;
+}
+
+body [class*="bg-[#0F2942]"] {
+  background-color: #102b35 !important;
+}
+
+body [class*="bg-[#0D9488]"] {
+  background-color: #167e78 !important;
+}
+
+.shifa-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.shifa-page-head h1 {
+  margin: 0;
+  color: #17343c;
+  font: 800 clamp(25px, 3vw, 34px) Manrope, sans-serif;
+  letter-spacing: -1.2px;
+}
+
+.shifa-page-head p:not(.shifa-eyebrow) {
+  margin: 8px 0 0;
+  color: #71848a;
+  font-size: 13px;
+}
+
+.shifa-eyebrow {
+  margin: 0 0 8px;
+  color: #167e78;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.shifa-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.shifa-stat-card,
+.shifa-panel {
+  min-width: 0;
+  border: 1px solid #e5ece9;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 4px 16px rgb(23 52 60 / 3%);
+}
+
+.shifa-stat-card {
+  padding: 18px 19px;
+}
+
+.shifa-stat-label {
+  color: #71848a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.shifa-stat-card > strong {
+  display: block;
+  margin: 12px 0 3px;
+  color: #17343c;
+  font: 800 27px Manrope, sans-serif;
+  letter-spacing: -1px;
+}
+
+.shifa-stat-card > strong.shifa-stat-date {
+  overflow: hidden;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shifa-stat-card > small {
+  color: #71848a;
+  font-size: 10px;
+}
+
+.shifa-panel {
+  overflow: hidden;
+}
+
+.shifa-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.shifa-panel-head h2 {
+  margin: 0;
+  font: 700 14px Manrope, sans-serif;
+}
+
+.shifa-panel-head p {
+  margin: 5px 0 0;
+  color: #71848a;
+  font-size: 11px;
+}
+
+.shifa-count-badge,
+.shifa-profile-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #dceae4;
+  border-radius: 30px;
+  padding: 6px 9px;
+  color: #176d66;
+  background: #f7fbf8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.shifa-empty-state {
+  padding: 32px 20px;
+  color: #71848a;
+  font-size: 12px;
+  text-align: center;
+}
+
+.shifa-doctor-appointments {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px;
+}
+
+.shifa-doctor-appointment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #edf1ef;
+  border-radius: 13px;
+}
+
+.shifa-date-tile {
+  width: 45px;
+  height: 49px;
+  flex: none;
+  display: grid;
+  align-content: center;
+  border-radius: 10px;
+  background: #edf6f2;
+  text-align: center;
+}
+
+.shifa-date-tile strong {
+  color: #226f67;
+  font: 800 17px Manrope, sans-serif;
+}
+
+.shifa-date-tile small {
+  color: #64847e;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.shifa-appointment-patient {
+  min-width: 0;
+  flex: 1;
+}
+
+.shifa-appointment-patient strong,
+.shifa-appointment-patient small {
+  display: block;
+}
+
+.shifa-appointment-patient strong {
+  font-size: 12px;
+}
+
+.shifa-appointment-patient small {
+  overflow: hidden;
+  margin-top: 4px;
+  color: #71848a;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shifa-doctor-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #52666b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.shifa-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding: 25px;
+  border-radius: 20px;
+  color: white;
+  background: linear-gradient(115deg, #153942, #1e5a59);
+}
+
+.shifa-profile-avatar {
+  width: 68px;
+  height: 68px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 21px;
+  color: #1a655c;
+  background: #d5eee4;
+}
+
+.shifa-profile-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.shifa-profile-copy .shifa-eyebrow {
+  color: #9de0c8;
+}
+
+.shifa-profile-copy h2 {
+  margin: 0 0 5px;
+  font: 800 21px Manrope, sans-serif;
+}
+
+.shifa-profile-copy > p:not(.shifa-eyebrow) {
+  margin: 0 0 10px;
+  color: #b5d1cb;
+  font-size: 11px;
+}
+
+.shifa-profile-tag {
+  border-color: rgb(255 255 255 / 28%);
+  color: #d5eee4;
+  background: transparent;
+}
+
+.shifa-profile-hours {
+  text-align: right;
+}
+
+.shifa-profile-hours span,
+.shifa-profile-hours small {
+  display: block;
+  color: #b5d1cb;
+  font-size: 10px;
+}
+
+.shifa-profile-hours strong {
+  display: block;
+  margin: 5px 0;
+  font: 700 13px Manrope, sans-serif;
+}
+
+.shifa-secondary-button,
+.shifa-primary-button,
+.shifa-close-button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 0 13px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.shifa-secondary-button {
+  border: 1px solid #e5ece9;
+  color: #17343c;
+  background: white;
+}
+
+.shifa-primary-button {
+  color: white;
+  background: #167e78;
+}
+
+.shifa-primary-button:hover {
+  background: #116c67;
+}
+
+.shifa-secondary-button:disabled,
+.shifa-primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.shifa-alert-error {
+  margin-bottom: 16px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #991b1b;
+  background: #fef2f2;
+  font-size: 12px;
+}
+
+.shifa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgb(16 43 53 / 55%);
+}
+
+.shifa-edit-modal {
+  width: min(660px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border: 1px solid #e5ece9;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 25px 80px rgb(16 43 53 / 25%);
+}
+
+.shifa-edit-modal-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.shifa-edit-modal-head h2 {
+  margin: 0;
+  font: 800 18px Manrope, sans-serif;
+}
+
+.shifa-edit-modal-head p:not(.shifa-eyebrow) {
+  margin: 6px 0 0;
+  color: #71848a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.shifa-close-button {
+  width: 36px;
+  min-width: 36px;
+  padding: 0;
+  border: 1px solid #e5ece9;
+  color: #71848a;
+  background: white;
+}
+
+.shifa-edit-form {
+  padding: 20px 24px 24px;
+}
+
+.shifa-edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.shifa-edit-grid label {
+  display: grid;
+  gap: 7px;
+  color: #17343c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.shifa-edit-grid input,
+.shifa-edit-grid select,
+.shifa-edit-grid textarea {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #dce5e1;
+  border-radius: 9px;
+  padding: 9px 11px;
+  outline: none;
+  color: #17343c;
+  background: white;
+  font: 500 12px "DM Sans", sans-serif;
+}
+
+.shifa-edit-grid input:focus,
+.shifa-edit-grid select:focus,
+.shifa-edit-grid textarea:focus {
+  border-color: #68aaa0;
+  box-shadow: 0 0 0 3px #dff2ed;
+}
+
+.shifa-edit-grid textarea {
+  resize: vertical;
+}
+
+.shifa-edit-reason {
+  grid-column: 1 / -1;
+}
+
+.shifa-edit-info {
+  margin: 12px 0 0;
+  color: #71848a;
+  font-size: 11px;
+}
+
+.shifa-edit-error {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  border: 1px solid #f3c7c1;
+  border-radius: 10px;
+  padding: 11px;
+  color: #a64b3f;
+  background: #fff3f0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.shifa-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+  .shifa-topbar {
+    padding: 0 23px;
+  }
+
+  .shifa-content {
+    padding: 26px 23px;
+  }
+
+  .shifa-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .shifa-layout {
+    display: block;
+  }
+
+  .shifa-sidebar {
+    position: fixed;
+    z-index: 50;
+    left: -270px;
+    width: 248px;
+    transition: left 180ms ease;
+    box-shadow: 15px 0 40px rgb(16 43 53 / 20%);
+  }
+
+  .shifa-sidebar.open {
+    left: 0;
+  }
+
+  .shifa-close-menu,
+  .shifa-menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--shifa-line);
+    border-radius: 10px;
+    background: white;
+    color: var(--shifa-ink);
+  }
+
+  .shifa-close-menu {
+    margin-left: auto;
+    border-color: #31535a;
+    background: #173942;
+    color: white;
+  }
+
+  .shifa-brand {
+    padding-bottom: 24px;
+  }
+
+  .shifa-topbar {
+    height: 64px;
+    padding: 0 14px;
+  }
+
+  .shifa-topbar-left,
+  .shifa-topbar-actions {
+    gap: 7px;
+  }
+
+  .shifa-content {
+    padding: 22px 14px 35px;
+  }
+
+  .shifa-page-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shifa-stats-grid {
+    gap: 10px;
+  }
+
+  .shifa-stat-card {
+    padding: 14px;
+  }
+
+  .shifa-profile-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .shifa-profile-hours {
+    width: 100%;
+    text-align: left;
+  }
+
+  .shifa-doctor-appointment {
+    align-items: flex-start;
+  }
+
+  .shifa-doctor-time {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 150px;
+  }
+
+  .shifa-edit-modal-head,
+  .shifa-edit-form {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .shifa-date-pill {
+    padding: 0 8px;
+  }
+
+  @media (max-width: 480px) {
+    .shifa-breadcrumb {
+      font-size: 10px;
+    }
+
+    .shifa-edit-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .shifa-edit-reason {
+      grid-column: auto;
+    }
+
+    .shifa-doctor-appointment {
+      flex-wrap: wrap;
+    }
+
+    .shifa-doctor-time {
+      width: 100%;
+      max-width: none;
+      justify-content: flex-start;
+      padding-left: 57px;
+    }
+  }
+  .shifa-date-pill span {
+    display: none;
+  }
+
+  .shifa-logout-button {
+    padding: 0 9px;
+  }
+
+  .shifa-logout-button span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
