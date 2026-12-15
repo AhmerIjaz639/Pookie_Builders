@@ -76,6 +76,7 @@ async function run() {
   // Role-specific dashboards and notifications are scoped to the signed-in user.
   const patientNotifications = await bilal.request('/notifications');
   assert.equal(patientNotifications.status, 200);
+  assert.ok(patientNotifications.data.notifications.length > 0, 'Patient should receive appointment alerts');
   assert.ok(
     patientNotifications.data.notifications.every((n: any) => n.detail.includes('Dr. Nadia')),
     'Patient notifications must not disclose other patients’ appointments'
@@ -89,6 +90,11 @@ async function run() {
   assert.ok(
     doctorAppointments.data.appointments.every((a: any) => a.doctorSlug === 'nadia-rehman'),
     'Doctors must only see appointments assigned to their own doctor record'
+  );
+  const doctorNotifications = await nadia.request('/notifications');
+  assert.ok(
+    doctorNotifications.data.notifications.every((n: any) => n.detail.includes('Bilal Hassan')),
+    'Doctor notifications must be scoped to that doctor’s appointments'
   );
   assert.equal(
     (await nadia.request('/reception/appointments')).status,
@@ -156,6 +162,9 @@ async function run() {
     },
   });
   assert.equal(restoredPatient.status, 200, 'Test must restore the original patient details');
+  const restoredAppointments = await bilal.request('/appointments/me');
+  assert.equal(restoredAppointments.data.appointments[0].patientName, bilalSeed.patientName);
+  assert.equal(restoredAppointments.data.appointments[0].formattedStart, bilalSeed.formattedStart);
 
   const askMove = await bilal.request('/chat/message', {
     method: 'POST',

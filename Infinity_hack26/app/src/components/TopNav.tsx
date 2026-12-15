@@ -240,6 +240,7 @@ export function TopNav({
             <button
               type="button"
               className="shifa-logout-button"
+              aria-label={loggingOut ? 'Signing out' : 'Logout'}
               onClick={onLogout}
               disabled={loggingOut}
             >
