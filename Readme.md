@@ -1,8 +1,8 @@
-# Pokie Builders
+# Pookie Builders
 
 **Building ideas. Creating solutions. Turning innovation into reality.**
 
-Welcome to **Pokie Builders**, a team of passionate developers participating in hackathons and building practical technology solutions.
+Welcome to **Pookie Builders**, a team of passionate developers participating in hackathons and building practical technology solutions.
 
 This repository brings together our projects, experiences, and achievements from different hackathon editions.
 
