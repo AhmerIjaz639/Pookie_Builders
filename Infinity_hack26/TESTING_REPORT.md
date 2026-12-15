@@ -1,20 +1,26 @@
 # Testing Report
 
-## Verified
-- [x] Frontend build
-- [x] TypeScript type check
-- [x] Demo login
-- [x] Reset endpoint
-- [x] Seed appointments
-- [x] Reschedule proposal and Friday date parsing
-- [x] Confirm updates the appointment
-- [x] Reception sees the updated start
-- [x] Partial unique index is active
+## Verified locally
 
-## Judge Scenarios
-- Reschedule: server proposal, explicit confirmation, persisted update
-- Reception: all appointments and change history
-- Double booking: availability check and real alternatives
-- Saturday and wrong weekday: deterministic rejection
-- Emergency: 1122/emergency department response
-- Privacy: patient-only appointment API
+- `npm install` in `app/`
+- `npm run lint`
+- `npm run build`
+- `GET /api/health`
+- Demo patient login
+- Multi-turn booking: request → doctor selection → date selection
+- Saturday closure and nearest real alternatives
+- Reception demo reset restores three seed appointments
+- Isolated end-to-end judge suite, including patient/doctor/reception access, scoped notifications, receptionist correction, unavailable-slot rejection, and reset
+- Frontend returns HTTP 200
+
+The end-to-end suite passed against a temporary production-mode server and temporary database; no local application database was reset.
+
+## Implemented judge scenarios
+
+- Reschedule proposals require explicit confirmation; backend rechecks availability.
+- Reception can view appointment changes and history.
+- Active double bookings are blocked by a SQLite unique partial index.
+- Emergency messages receive the 1122 / emergency-department instruction.
+- Patient routes are scoped to the logged-in patient; reception routes require reception role.
+
+A valid Gemini API key is required to exercise live Gemini interpretation; without it the app uses deterministic fallback handling.
