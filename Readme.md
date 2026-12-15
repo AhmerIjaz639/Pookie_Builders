@@ -40,5 +40,6 @@ Our journey continues at Infinity Hack '26, bringing new challenges, ideas, and 
 [GitHub Repository](https://github.com/AhmerIjaz639/Pokie_Builders)
 
 ---
+https://drive.google.com/file/d/1HXZr1JOHAKNjUpb3iA9M4zwnDQshplXM/view?usp=drivesdk
 
 **Pokie Builders — Learn. Build. Innovate.**
