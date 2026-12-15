@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import crypto from 'crypto';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import { sqlite, DOCTORS, Doctor, hashPassword, verifyPassword } from './server/db.js';
 
 dotenv.config();
@@ -241,6 +242,25 @@ function parseTime(text:string) {
   return null;
 }
 
+async function interpretWithGemini(text:string) {
+  const key=process.env.GEMINI_API_KEY;
+  if(!key||key.includes('replace-with')) return null;
+  try{
+    const model=new GoogleGenerativeAI(key).getGenerativeModel({model:process.env.GEMINI_MODEL||'gemini-2.0-flash'});
+    const prompt=`You interpret clinic appointment requests. Fixed clinic date is ${CLINIC_TODAY}. Clinic is in Asia/Karachi.
+Return only JSON with keys: intent ("CREATE","RESCHEDULE","CANCEL","LIST","DOCTORS","NONE"), doctor ("nadia","kashif","amna", or null), date (YYYY-MM-DD or null), time ("HH:mm" or null).
+Dates: tomorrow=${CLINIC_TODAY==='2026-12-15'?'2026-12-16':'relative'}, day after tomorrow=${CLINIC_TODAY==='2026-12-15'?'2026-12-17':'relative'}, Friday=next Friday, Saturday=next Saturday.
+User message: ${JSON.stringify(text)}
+Do not invent availability or diagnose.`;
+    const result=await model.generateContent(prompt);
+    const raw=result.response.text().replace(/```json|```/g,'').trim();
+    return JSON.parse(raw);
+  }catch(error){
+    console.error('Gemini interpretation unavailable:',error instanceof Error?error.message:'unknown error');
+    return null;
+  }
+}
+
 function makeProposal(userId:string,action:Proposal['action'],doctorId:string,oldStart?:string,newStart?:string,appointmentId?:string) {
   const proposal:Proposal={id:crypto.randomUUID(),action,doctorId,oldStart,newStart,appointmentId,expiresAt:Date.now()+10*60*1000};
   setProposal(userId,proposal);
@@ -285,7 +305,7 @@ app.get('/api/chat/history',requireAuth,(req,res)=>{
   res.json({success:true,messages:rows,state:c.state,proposal:c.proposal?JSON.parse(c.proposal):null});
 });
 
-app.post('/api/chat/message',requireAuth,(req,res)=>{
+app.post('/api/chat/message',requireAuth,async (req,res)=>{
   const user=(req as any).user as AuthUser;
   if(user.role==='RECEPTION') return res.status(403).json({success:false,error:'Chat is available for patient accounts.'});
   const text=String(req.body.message||'').trim();
@@ -345,12 +365,30 @@ app.post('/api/chat/message',requireAuth,(req,res)=>{
     return res.json({success:true,message:content,type:'list'});
   }
 
-  const wantsCancel=/cancel|cancell|band/.test(lower);
-  const wantsReschedule=/reschedule|move|shift|change|busy|badal/.test(lower);
-  const wantsCreate=/book|appointment|schedule|karni|kar do|bana/.test(lower);
-  const doctor=parseDoctor(text);
-  const date=parseDate(text);
-  const time=parseTime(text);
+  let wantsCancel=/cancel|cancell|band/.test(lower);
+  let wantsReschedule=/reschedule|move|shift|change|busy|badal/.test(lower);
+  let wantsCreate=/book|appointment|schedule|karni|kar do|bana/.test(lower);
+  let doctor=parseDoctor(text);
+  let date=parseDate(text);
+  let time=parseTime(text);
+
+  if(!wantsCancel&&!wantsReschedule&&!wantsCreate){
+    const ai=await interpretWithGemini(text);
+    if(ai){
+      wantsCancel=ai.intent==='CANCEL';
+      wantsReschedule=ai.intent==='RESCHEDULE';
+      wantsCreate=ai.intent==='CREATE';
+      if(ai.intent==='LIST') wantsCreate=false;
+      if(ai.intent==='DOCTORS'){
+        const content='Available doctors:\n• Dr. Nadia Rehman — General Physician (Mon–Fri, 10:00–13:00)\n• Dr. Kashif Mir — Dentist (Mon, Wed, Fri, 15:00–18:00)\n• Dr. Amna Farooq — Paediatrician (Tue, Thu, 11:00–14:00)';
+        addMessage(c.id,'ASSISTANT',content);
+        return res.json({success:true,message:content,type:'list'});
+      }
+      doctor=DOCTORS.find(d=>d.id===ai.doctor)||doctor;
+      date=ai.date&&/^\d{4}-\d{2}-\d{2}$/.test(ai.date)?ai.date:date;
+      time=ai.time&&/^([01]\d|2[0-3]):[0-5]\d$/.test(ai.time)?ai.time:time;
+    }
+  }
 
   if(wantsCancel){
     const appt=sqlite.prepare("SELECT * FROM appointments WHERE patientId=? AND status='BOOKED' ORDER BY start LIMIT 1").get(user.id) as any;

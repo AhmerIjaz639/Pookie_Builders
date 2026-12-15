@@ -3,4 +3,5 @@ dist
 .env
 *.db
 *.sqlite
-.env.example
+data/*.sqlite
+data/*.sqlite-*
