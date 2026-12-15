@@ -24,7 +24,7 @@ Our first Infinity Hack experience, where we worked together to develop a soluti
 
 Our journey continues at Infinity Hack '26, bringing new challenges, ideas, and innovation.
 
-[**Explore Infinity Hack '26 Project →**](./Infinity_hack26/)
+[**Explore Infinity Hack '26 Project →**](./Infinity_hack26/app/)
 
 ## Our Team
 
