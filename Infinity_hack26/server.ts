@@ -246,7 +246,7 @@ async function interpretWithGemini(text:string) {
   const key=process.env.GEMINI_API_KEY;
   if(!key||key.includes('replace-with')) return null;
   try{
-    const model=new GoogleGenerativeAI(key).getGenerativeModel({model:process.env.GEMINI_MODEL||'gemini-2.0-flash'});
+    const model=new GoogleGenerativeAI(key).getGenerativeModel({model:process.env.GEMINI_MODEL||'gemini-flash-latest'});
     const prompt=`You interpret clinic appointment requests. Fixed clinic date is ${CLINIC_TODAY}. Clinic is in Asia/Karachi.
 Return only JSON with keys: intent ("CREATE","RESCHEDULE","CANCEL","LIST","DOCTORS","NONE"), doctor ("nadia","kashif","amna", or null), date (YYYY-MM-DD or null), time ("HH:mm" or null).
 Dates: tomorrow=${CLINIC_TODAY==='2026-12-15'?'2026-12-16':'relative'}, day after tomorrow=${CLINIC_TODAY==='2026-12-15'?'2026-12-17':'relative'}, Friday=next Friday, Saturday=next Saturday.
@@ -526,7 +526,7 @@ app.post('/api/reception/reset',requireReception,(_req,res)=>{
   res.json({success:true,message:'Demo data reset. The exact seed appointments were restored.'});
 });
 
-app.use((_req,res)=>res.status(404).json({success:false,error:'API route not found.'}));
+app.use('/api',(_req,res)=>res.status(404).json({success:false,error:'API route not found.'}));
 
 async function start(){
   if(process.env.NODE_ENV==='production'){
