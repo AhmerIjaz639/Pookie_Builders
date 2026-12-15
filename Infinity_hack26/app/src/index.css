@@ -871,6 +871,101 @@ body [class*="bg-[#0D9488]"] {
   font-variant-numeric: tabular-nums;
 }
 
+.shifa-login-screen {
+  min-height: 100vh;
+  background: #f7faf7;
+}
+
+.shifa-login-art {
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 48px;
+  background: #102f38;
+}
+
+.shifa-login-art::before,
+.shifa-login-art::after {
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  right: -180px;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 55px rgb(255 255 255 / 4%), 0 0 0 110px rgb(255 255 255 / 2%);
+  content: "";
+}
+
+.shifa-login-art::after {
+  top: 27%;
+  right: -70px;
+  width: 300px;
+  height: 300px;
+  box-shadow: none;
+}
+
+.shifa-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.shifa-login-message {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 30px 0;
+}
+
+.shifa-login-message .shifa-eyebrow {
+  color: #9de0c8;
+}
+
+.shifa-login-message h1 {
+  max-width: 520px;
+  margin: 0;
+  color: white;
+  font: 800 clamp(34px, 4vw, 54px) Manrope, sans-serif;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.shifa-login-message h1 em {
+  color: #9de0c8;
+  font-style: normal;
+}
+
+.shifa-login-message > p:not(.shifa-eyebrow) {
+  max-width: 390px;
+  margin: 16px 0 0;
+  color: #a9c6c1;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.shifa-login-doctors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  font-size: 11px;
+}
+
+.shifa-login-foot {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #7d9d9b;
+  font-size: 10px;
+}
+
+.shifa-login-screen > main {
+  background: #f7faf7;
+}
+
 @media (max-width: 1100px) {
   .shifa-topbar {
     padding: 0 23px;
@@ -944,6 +1039,10 @@ body [class*="bg-[#0D9488]"] {
   .shifa-page-head {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .shifa-login-art {
+    padding: 32px;
   }
 
   .shifa-stats-grid {

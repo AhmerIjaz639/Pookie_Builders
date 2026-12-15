@@ -1,10 +1,10 @@
 /**
  * End-to-end verification of ShifaCare Judge Scenarios (Tests 1-4 + Roman Urdu + Payment + Reset).
- * Runs directly against the live Express server on http://127.0.0.1:3000 using HTTP-only cookies.
+ * Runs against the Express server in API_BASE (or localhost:3000) using HTTP-only cookies.
  */
 import assert from 'node:assert/strict';
 
-const BASE = 'http://127.0.0.1:3000/api';
+const BASE = process.env.API_BASE || 'http://127.0.0.1:3000/api';
 
 class CookieClient {
   private cookie = '';
@@ -44,6 +44,7 @@ async function run() {
   const reception = new CookieClient();
   const bilal = new CookieClient();
   const hira = new CookieClient();
+  const nadia = new CookieClient();
 
   // 0. Invalid login rejected
   const badLogin = await bilal.request('/auth/login', {
@@ -71,6 +72,90 @@ async function run() {
 
   const initialAppts = await bilal.request('/appointments/me');
   assert.equal(initialAppts.data.appointments[0].formattedStart, 'Thursday 17 December 2026 at 11:00');
+
+  // Role-specific dashboards and notifications are scoped to the signed-in user.
+  const patientNotifications = await bilal.request('/notifications');
+  assert.equal(patientNotifications.status, 200);
+  assert.ok(
+    patientNotifications.data.notifications.every((n: any) => n.detail.includes('Dr. Nadia')),
+    'Patient notifications must not disclose other patients’ appointments'
+  );
+  const doctorLogin = await nadia.request('/auth/login', {
+    method: 'POST',
+    body: { email: 'nadia@shifacare.example', password: 'Demo123!' },
+  });
+  assert.equal(doctorLogin.status, 200, 'Doctor login must succeed');
+  const doctorAppointments = await nadia.request('/appointments/me');
+  assert.ok(
+    doctorAppointments.data.appointments.every((a: any) => a.doctorSlug === 'nadia-rehman'),
+    'Doctors must only see appointments assigned to their own doctor record'
+  );
+  assert.equal(
+    (await nadia.request('/reception/appointments')).status,
+    403,
+    'Doctor accounts must not access the reception dashboard data'
+  );
+
+  // Reception-only correction endpoint validates current availability and updates audit history.
+  const bilalSeed = initialAppts.data.appointments[0];
+  const forbiddenEdit = await bilal.request(`/reception/appointments/${bilalSeed.id}`, {
+    method: 'PATCH',
+    body: {
+      patientName: 'Unauthorized Edit',
+      patientEmail: bilalSeed.patientEmail,
+      doctorSlug: bilalSeed.doctorSlug,
+      date: bilalSeed.dateIso,
+      time: bilalSeed.time,
+      reason: bilalSeed.reason,
+    },
+  });
+  assert.equal(forbiddenEdit.status, 403, 'Only reception may correct patient details');
+
+  const unavailableEdit = await reception.request(`/reception/appointments/${bilalSeed.id}`, {
+    method: 'PATCH',
+    body: {
+      patientName: bilalSeed.patientName,
+      patientEmail: bilalSeed.patientEmail,
+      doctorSlug: 'kashif-mir',
+      date: '2026-12-16',
+      time: '16:00',
+      reason: bilalSeed.reason,
+    },
+  });
+  assert.equal(unavailableEdit.status, 422, 'Reception edits must reject an already-booked slot');
+
+  const correctedPatient = await reception.request(`/reception/appointments/${bilalSeed.id}`, {
+    method: 'PATCH',
+    body: {
+      patientName: 'Bilal Hassan Corrected',
+      patientEmail: bilalSeed.patientEmail,
+      doctorSlug: bilalSeed.doctorSlug,
+      date: '2026-12-18',
+      time: '11:30',
+      reason: 'Corrected visit information',
+    },
+  });
+  assert.equal(correctedPatient.status, 200);
+  const updatedPatient = await bilal.request('/appointments/me');
+  assert.equal(updatedPatient.data.appointments[0].patientName, 'Bilal Hassan Corrected');
+  assert.equal(
+    updatedPatient.data.appointments[0].formattedStart,
+    'Friday 18 December 2026 at 11:30',
+    'Reception may only move a visit to a live available slot'
+  );
+
+  const restoredPatient = await reception.request(`/reception/appointments/${bilalSeed.id}`, {
+    method: 'PATCH',
+    body: {
+      patientName: bilalSeed.patientName,
+      patientEmail: bilalSeed.patientEmail,
+      doctorSlug: bilalSeed.doctorSlug,
+      date: bilalSeed.dateIso,
+      time: bilalSeed.time,
+      reason: bilalSeed.reason,
+    },
+  });
+  assert.equal(restoredPatient.status, 200, 'Test must restore the original patient details');
 
   const askMove = await bilal.request('/chat/message', {
     method: 'POST',

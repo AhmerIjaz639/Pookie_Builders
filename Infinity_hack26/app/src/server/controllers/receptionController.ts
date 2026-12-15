@@ -1,9 +1,11 @@
 import type { NextFunction, Response } from 'express';
-import { AppointmentService } from '../services/appointments/appointmentService.ts';
+import {
+  AppointmentError,
+  AppointmentService,
+} from '../services/appointments/appointmentService.ts';
 import { DemoService } from '../services/demo/demoService.ts';
 import { ClinicClock } from '../services/scheduling/clock.ts';
 import { AuthenticatedRequest } from '../middleware/auth.ts';
-import { AppointmentError } from '../services/appointments/appointmentService.ts';
 
 export class ReceptionController {
   static appointments(req: AuthenticatedRequest, res: Response): void {

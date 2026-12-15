@@ -55,7 +55,7 @@ export class NotificationService {
           : user.role === 'doctor'
             ? `${row.patient_name} · ${ClinicClock.formatFullStart(row.start_at)}`
             : `${row.doctor_name} · ${ClinicClock.formatFullStart(row.start_at)}`,
-      timestamp: row.start_at,
+      timestamp: ClinicClock.formatTimestampKarachi(row.start_at),
     }));
 
     if (user.role === 'reception') {
@@ -98,7 +98,7 @@ export class NotificationService {
         user.role === 'doctor'
           ? `${row.patient_name} · ${ClinicClock.formatFullStart(row.start_at)}`
           : `${row.doctor_name} · ${ClinicClock.formatFullStart(row.start_at)}`,
-      timestamp: row.updated_at,
+      timestamp: ClinicClock.formatTimestampKarachi(row.updated_at),
     }));
 
     return [...changes, ...upcoming];

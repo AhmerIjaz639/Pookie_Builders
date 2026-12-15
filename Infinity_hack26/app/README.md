@@ -53,9 +53,9 @@ Password for all accounts: `Demo123!`
 
 - Reception: `reception@shifacare.example`
 - Patients: `bilal@shifacare.example`, `usama@shifacare.example`, `rabia@shifacare.example`, `hira@shifacare.example`
-- Optional doctor accounts: `nadia@shifacare.example`, `kashif@shifacare.example`, `amna@shifacare.example`
+- Doctors: `nadia@shifacare.example`, `kashif@shifacare.example`, `amna@shifacare.example`
 
-Reception can reset the demo appointments from its dashboard.
+Reception can correct patient name/email and appointment details; any schedule change must use a currently available slot. Patients see only their own appointments, doctors see only their assigned schedule, and reception sees the clinic schedule. The notification bell shows role-scoped upcoming appointments and recent activity.
 
 ## Documentation
 

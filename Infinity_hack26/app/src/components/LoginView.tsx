@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, Lock, Mail, ArrowRight, ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react';
-import { CLINIC_HERO_IMAGE } from '../constants/assets';
+import {
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  ShieldCheck,
+  HeartPulse,
+} from 'lucide-react';
 import { apiClient, ApiRequestError } from '../services/apiClient';
 import type { ClinicInfo, UserProfile } from '../types/shifacare';
 
@@ -72,8 +81,7 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showDemoHelper, setShowDemoHelper] = useState(true);
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [showDemoHelper, setShowDemoHelper] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -100,48 +108,23 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
   }
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#F8FAFC]">
-      {/* Left Editorial Brand & Architectural Panel */}
-      <section className="relative hidden lg:flex lg:col-span-6 flex-col justify-between bg-[#0F2942] text-white overflow-hidden">
-        {!heroImgFailed ? (
-          <img
-            src={CLINIC_HERO_IMAGE}
-            alt="Sunlit reception area at ShifaCare Family Clinic in Islamabad"
-            referrerPolicy="no-referrer"
-            onError={() => setHeroImgFailed(true)}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        ) : (
-          <div className="absolute inset-0 bg-[#0F2942]" />
-        )}
-        {/* Measured contrast scrim ensuring > 4.5:1 legibility */}
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#0F2942]/95 via-[#0F2942]/65 to-[#0F2942]/40"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 p-10 xl:p-14 flex items-center justify-between">
-          <span className="font-display text-xl font-bold tracking-tight text-white">
-            ShifaCare
-          </span>
-          <span className="font-mono text-xs text-slate-200 tabular-nums">
-            Clinic date: Tue 15 Dec 2026
-          </span>
+    <div className="shifa-login-screen min-h-screen grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#F8FAFC]">
+      <section className="shifa-login-art relative hidden lg:flex lg:col-span-6 flex-col justify-between text-white overflow-hidden">
+        <div className="shifa-login-brand">
+          <div className="shifa-brand-mark"><HeartPulse size={20} aria-hidden="true" /></div>
+          <div>
+            <div className="shifa-brand-name">ShifaCare</div>
+            <div className="shifa-brand-sub">Family clinic · Islamabad</div>
+          </div>
         </div>
-
-        <div className="relative z-10 p-10 xl:p-14 max-w-xl space-y-6">
-          <p className="text-xs font-medium text-teal-200 tracking-wide">
-            ShifaCare Family Clinic · Islamabad · Asia/Karachi
+        <div className="shifa-login-message">
+          <p className="shifa-eyebrow">Care, connected</p>
+          <h1>Better care starts with <em>being heard.</em></h1>
+          <p>
+            Your clinic, your care team, and your appointments — thoughtfully connected in one calm
+            place.
           </p>
-          <h1 className="font-display text-3xl xl:text-4xl font-semibold leading-tight text-white">
-            Thoughtful appointment scheduling in English and Roman Urdu.
-          </h1>
-          <p className="text-sm leading-relaxed text-slate-200 max-w-md">
-            Speak naturally to check real-time doctor schedules, reschedule visits, or book 30-minute
-            consultations. Every change requires your explicit confirmation before it is saved.
-          </p>
-
-          <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-6 text-xs">
+          <div className="shifa-login-doctors">
             <div>
               <p className="font-semibold text-white">Dr. Nadia Rehman</p>
               <p className="text-slate-300 mt-0.5">General Physician</p>
@@ -165,6 +148,9 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
             </div>
           </div>
         </div>
+        <p className="shifa-login-foot">
+          A more human way to manage everyday healthcare · Islamabad, Pakistan
+        </p>
       </section>
 
       {/* Right Sign-in Form Panel */}
@@ -177,11 +163,12 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
                 Tue 15 Dec 2026
               </span>
             </div>
+            <p className="shifa-eyebrow">Welcome to ShifaCare</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#0F2942]">
-              Sign in to ShifaCare
+              Good to see you.
             </h2>
             <p className="text-sm text-slate-600">
-              Access your patient booking assistant or reception desk schedule.
+              Sign in to continue to your care space.
             </p>
           </div>
 
@@ -306,6 +293,11 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
                     </button>
                   ))}
                 </div>
+              )}
+              {showDemoHelper && (
+                <p className="mt-2 text-[10px] text-slate-500">
+                  Password for all demo accounts: <strong>Demo123!</strong>
+                </p>
               )}
             </div>
           </div>

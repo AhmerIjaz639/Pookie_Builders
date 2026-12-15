@@ -348,8 +348,15 @@ export class AppointmentService {
         }
 
         const newStart = ClinicClock.buildStartIso(params.date, params.time);
+        const normalizedReason = params.reason?.trim() || null;
         const scheduleChanged =
           targetDoctor.id !== existing.doctor_id || newStart !== existing.start_at;
+        const patientChanged =
+          patientName !== existing.patient_name ||
+          patientEmail !== existing.patient_email.toLowerCase();
+        const reasonChanged = normalizedReason !== existing.reason;
+        if (!scheduleChanged && !patientChanged && !reasonChanged) return;
+
         if (scheduleChanged) {
           const availability = AvailabilityService.validateSlot({
             doctor: targetDoctor,
@@ -368,12 +375,6 @@ export class AppointmentService {
         }
 
         const now = new Date().toISOString();
-        const normalizedReason = params.reason?.trim() || null;
-        const profileChanged =
-          patientName !== existing.patient_name ||
-          patientEmail !== existing.patient_email.toLowerCase() ||
-          normalizedReason !== existing.reason;
-
         db.prepare('UPDATE users SET name = ?, email = ? WHERE id = ?').run(
           patientName,
           patientEmail,
@@ -399,12 +400,10 @@ export class AppointmentService {
             now
           );
         }
-        if (profileChanged) {
+        if (patientChanged || reasonChanged) {
           const changedDetails = [
-            patientName !== existing.patient_name || patientEmail !== existing.patient_email.toLowerCase()
-              ? 'patient details'
-              : '',
-            normalizedReason !== existing.reason ? 'visit reason' : '',
+            patientChanged ? 'patient details' : '',
+            reasonChanged ? 'visit reason' : '',
           ].filter(Boolean);
           db.prepare(
             `INSERT INTO reception_edits (appointment_id, actor_id, summary, created_at)
